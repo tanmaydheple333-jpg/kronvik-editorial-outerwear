@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="developer" content="Tanmay Dheple" />
+  <meta name="author" content="Tanmay Dheple" />
+  <title>KRONVIK — What Gravity? | Editorial Outerwear</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Typography: Inter, Space Grotesk, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            obsidian: '#050506',
+            studio: '#0b0b0e',
+            panel: '#101014',
+            oxblood: '#6e1f19',
+            cognac: '#9c4327',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --spot-color: rgba(156, 67, 39, 0.34);
+      --spot-secondary: rgba(255, 224, 196, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #050506;
+      color: #f4f4f6;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background: #050506;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      selection-background-color: #9c4327;
+    }
+
+    /* Subtle analog film grain overlay */
+    .film-grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.65) 0.65px, transparent 0.65px);
+      background-size: 3px 3px;
+      mix-blend-mode: overlay;
+    }
+
+    /* Volumetric studio spotlight */
+    .studio-spotlight {
+      background:
+        radial-gradient(ellipse 56% 52% at 50% 42%, var(--spot-color), transparent 72%),
+        radial-gradient(ellipse 30% 24% at 50% 18%, var(--spot-secondary), transparent 75%),
+        radial-gradient(ellipse 75% 22% at 50% 88%, rgba(255, 255, 255, 0.08), transparent 70%);
+      transition: background 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Glassmorphic luxury pill */
+    .glass-pill {
+      background: rgba(16, 16, 20, 0.68);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Zero-gravity float keyframes */
+    @keyframes zeroGravityFloat {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0px) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(0px, -11px, 0px) rotate(0.6deg);
+      }
+    }
+
+    .float-idle {
+      animation: zeroGravityFloat 5.2s ease-in-out infinite;
+    }
+
+    /* Intro reveal zoom-out */
+    @keyframes introZoomOut {
+      0% {
+        transform: scale(1.42);
+        filter: brightness(0.65) contrast(1.25);
+      }
+      100% {
+        transform: scale(1);
+        filter: brightness(1) contrast(1.08);
+      }
+    }
+
+    .intro-zoom {
+      animation: introZoomOut 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Immediate incoming garment snap */
+    @keyframes snapInFromRight {
+      0% {
+        opacity: 0.25;
+        transform: translate3d(72px, -10px, 0) scale(0.94) rotate(3.2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes snapInFromLeft {
+      0% {
+        opacity: 0.25;
+        transform: translate3d(-72px, -10px, 0) scale(0.94) rotate(-3.2deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      }
+    }
+
+    .snap-right {
+      animation: snapInFromRight 260ms cubic-bezier(0.19, 1, 0.22, 1) both;
+    }
+
+    .snap-left {
+      animation: snapInFromLeft 260ms cubic-bezier(0.19, 1, 0.22, 1) both;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050506;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+
+    /* Editorial garment image blend */
+    .garment-cutout {
+      mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 66%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 66%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 antialiased selection:bg-cognac selection:text-white">
+  <!-- Film grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Custom floating drag cursor (desktop) -->
+  <div
+    id="dragCursor"
+    class="pointer-events-none fixed z-50 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full border border-white/25 bg-black/75 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.22em] text-white backdrop-blur-md transition-transform duration-150 md:flex opacity-0"
+  >
+    <span id="dragCursorText">Drag</span>
+  </div>
+
+  <!-- Opening Intro Overlay ("what gravity?") -->
+  <div
+    id="introOverlay"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-obsidian px-6 transition-opacity duration-700"
+  >
+    <div class="relative flex w-full max-w-5xl flex-col items-center">
+      <p
+        id="introHeadline"
+        class="mb-7 font-display text-2xl font-medium tracking-[-0.03em] text-white sm:text-4xl md:text-5xl transition-all duration-700"
+      >
+        what gravity?
+      </p>
+
+      <div class="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-studio shadow-[0_30px_120px_rgba(0,0,0,0.95)] aspect-[16/9] max-h-[62vh]">
+        <img
+          id="introHeroImg"
+          src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1600&q=85"
+          crossorigin="anonymous"
+          loading="eager"
+          alt="Flight Bomber Leather Detail"
+          class="intro-zoom h-full w-full object-cover object-center"
+        />
+        <div class="studio-spotlight absolute inset-0"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/40"></div>
+
+        <!-- Floating converging silhouettes inside intro -->
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-between px-4 sm:px-10">
+          <img
+            src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=600&q=80"
+            crossorigin="anonymous"
+            loading="eager"
+            alt="Cloud Puffer silhouette"
+            class="h-28 w-20 rounded-xl object-cover opacity-55 shadow-2xl transition-transform duration-1000 sm:h-44 sm:w-32 -rotate-6"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=600&q=80"
+            crossorigin="anonymous"
+            loading="eager"
+            alt="Field Parka silhouette"
+            class="h-28 w-20 rounded-xl object-cover opacity-55 shadow-2xl transition-transform duration-1000 sm:h-44 sm:w-32 rotate-6"
+          />
+        </div>
+      </div>
+
+      <div class="mt-7 flex items-center gap-4">
+        <button
+          id="enterShowroomBtn"
+          class="glass-pill group inline-flex items-center gap-3 rounded-full px-7 py-3 text-xs font-medium uppercase tracking-[0.22em] text-white transition hover:border-white/40 hover:bg-white/10"
+        >
+          <span>Enter Showroom</span>
+          <span class="transition-transform group-hover:translate-x-1">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist Top Header -->
+  <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/80 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-8">
+      <!-- Left: KRONVIK Monogram -->
+      <button
+        id="logoBtn"
+        class="group flex items-center gap-3 text-left focus:outline-none"
+        aria-label="Return to top stage"
+      >
+        <svg class="h-7 w-9 text-white transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 40" fill="none">
+          <path d="M3 5L14.5 35L25.5 13L36.5 35L48 5" stroke="currentColor" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M46 5L53.5 24L61 5" stroke="currentColor" stroke-width="3.2" stroke-opacity="0.65" stroke-linecap="square"/>
+        </svg>
+        <span class="font-display text-xs font-semibold uppercase tracking-[0.26em] text-white">KRONVIK</span>
+        <span class="hidden font-display text-[11px] uppercase tracking-[0.28em] text-zinc-400 sm:inline">Gravity Lab</span>
+      </button>
+
+      <!-- Center Nav -->
+      <nav class="hidden items-center gap-7 text-xs font-medium tracking-[0.14em] text-zinc-400 lg:flex">
+        <button data-filter="Leather" class="nav-filter transition hover:text-white">Leather</button>
+        <button data-filter="Shells" class="nav-filter transition hover:text-white">Shells</button>
+        <button data-filter="Technical" class="nav-filter transition hover:text-white">Technical</button>
+        <a href="#catalog-split" class="transition hover:text-white">Archive</a>
+        <a href="#lookbook-deck" class="transition hover:text-white">Stories</a>
+        <a href="#footer-contact" class="transition hover:text-white">Contact</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          id="searchToggleBtn"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-300 transition hover:border-white/30 hover:text-white"
+          aria-label="Toggle filter search"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.35-4.35" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button
+          id="splitModeToggleBtn"
+          class="hidden rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-200 transition hover:border-white/35 hover:bg-white/10 sm:inline-flex"
+        >
+          Catalog Split
+        </button>
+
+        <button
+          id="openCartBtn"
+          class="glass-pill relative flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-white transition hover:border-white/35"
+        >
+          <span>Bag</span>
+          <span
+            id="cartCountBadge"
+            class="flex h-5 min-w-5 items-center justify-center rounded-full bg-cognac px-1.5 text-[10px] font-semibold text-white"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search / Filter Bar -->
+    <div id="searchDrawer" class="hidden border-t border-white/[0.07] bg-studio/95 px-4 py-3 sm:px-8">
+      <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-1 items-center gap-3 min-w-[220px]">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-zinc-500">Filter</span>
+          <input
+            id="productSearchInput"
+            type="text"
+            placeholder="Search Flight Bomber, Moto Jacket, Storm Shell, Cloud Puffer, Field Parka..."
+            class="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none"
+          />
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="categoryChips">
+          <button data-chip="All" class="chip-btn rounded-full bg-white px-3 py-1 text-[11px] font-medium text-obsidian">All</button>
+          <button data-chip="Leather" class="chip-btn rounded-full border border-white/15 px-3 py-1 text-[11px] text-zinc-300 hover:border-white/40">Leather</button>
+          <button data-chip="Shells" class="chip-btn rounded-full border border-white/15 px-3 py-1 text-[11px] text-zinc-300 hover:border-white/40">Shells</button>
+          <button data-chip="Technical" class="chip-btn rounded-full border border-white/15 px-3 py-1 text-[11px] text-zinc-300 hover:border-white/40">Technical</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: Interactive Zero-Gravity Swipe / Drag Stage -->
+    <section
+      id="gravity-stage"
+      class="relative flex min-h-[calc(100vh-4rem)] w-full flex-col justify-between overflow-hidden bg-obsidian select-none"
+    >
+      <!-- Volumetric spotlight background -->
+      <div id="stageSpotlight" class="studio-spotlight pointer-events-none absolute inset-0"></div>
+
+      <!-- Top subtle telemetry bar -->
+      <div class="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 pt-5 sm:px-8">
+        <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-zinc-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-cognac animate-pulse"></span>
+          <span>Zero-G Studio</span>
+          <span class="text-zinc-600">/</span>
+          <span id="stageCounter" class="text-zinc-200">01 / 05</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="prevStageBtn"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/50 text-sm text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/10"
+            aria-label="Previous garment"
+          >
+            ←
+          </button>
+          <button
+            id="nextStageBtn"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/50 text-sm text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/10"
+            aria-label="Next garment"
+          >
+            →
+          </button>
+        </div>
+      </div>
+
+      <!-- Central Floating Stage with Flanking Depth Silhouettes -->
+      <div
+        id="swipeArea"
+        class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 cursor-grab items-center justify-center px-4 py-6 active:cursor-grabbing sm:px-8"
+      >
+        <!-- Left Depth Silhouette -->
+        <div
+          id="leftSilhouette"
+          class="hidden w-[18%] max-w-[230px] -translate-x-4 -rotate-6 opacity-35 blur-[1px] transition-all duration-300 md:block cursor-pointer hover:opacity-65"
+        >
+          <div class="overflow-hidden rounded-2xl border border-white/10 bg-panel aspect-[3/4]">
+            <img id="leftSilhouetteImg" src="" crossorigin="anonymous" alt="Previous silhouette" class="h-full w-full object-cover" />
+          </div>
+        </div>
+
+        <!-- Center Active Garment -->
+        <div
+          id="activeGarmentWrapper"
+          class="relative mx-auto w-full max-w-[440px] sm:max-w-[500px] lg:max-w-[540px]"
+        >
+          <div class="float-idle">
+            <div
+              id="activeGarmentCard"
+              class="relative overflow-hidden rounded-3xl border border-white/15 bg-studio/90 shadow-[0_35px_120px_rgba(0,0,0,0.95)] aspect-[4/5] transition-transform duration-150"
+            >
+              <img
+                id="activeGarmentImg"
+                src=""
+                crossorigin="anonymous"
+                loading="eager"
+                alt="Active outerwear"
+                class="garment-cutout h-full w-full object-cover object-center"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-black/25"></div>
+
+              <!-- Subtle top-left rating badge -->
+              <div class="absolute left-4 top-4 flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-zinc-200 backdrop-blur-md">
+                <span id="stageSpecPill">Thermal 4/5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Depth Silhouette -->
+        <div
+          id="rightSilhouette"
+          class="hidden w-[18%] max-w-[230px] translate-x-4 rotate-6 opacity-35 blur-[1px] transition-all duration-300 md:block cursor-pointer hover:opacity-65"
+        >
+          <div class="overflow-hidden rounded-2xl border border-white/10 bg-panel aspect-[3/4]">
+            <img id="rightSilhouetteImg" src="" crossorigin="anonymous" alt="Next silhouette" class="h-full w-full object-cover" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Bottom Metadata & Pill CTA -->
+      <div class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-4 border-t border-white/[0.08] bg-obsidian/70 px-4 py-4 backdrop-blur-xl sm:flex-row sm:items-end sm:px-8 sm:py-5">
+        <div>
+          <div class="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-zinc-400">
+            <span id="stageCategoryTag" class="text-amber-200/90">01 / LEATHER</span>
+            <span>•</span>
+            <span id="stagePrice">$1,480</span>
+          </div>
+          <div class="mt-1.5 flex flex-wrap items-center gap-4">
+            <h1 id="stageTitle" class="font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
+              Flight Bomber
+            </h1>
+            <!-- Swatch Dots -->
+            <div id="stageSwatches" class="flex items-center gap-2"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 sm:justify-end">
+          <!-- Pagination dots -->
+          <div id="stageDots" class="flex items-center gap-1.5 mr-2"></div>
+
+          <button
+            id="stageInspectBtn"
+            class="glass-pill group inline-flex items-center gap-3 rounded-full px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition hover:border-white/45 hover:bg-white/15"
+          >
+            <span>Inspect</span>
+            <span class="transition-transform group-hover:translate-x-1">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Split Catalog & Editorial List (Act 2 of Video) -->
+    <section id="catalog-split" class="border-t border-white/[0.08] bg-studio">
+      <div class="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
+        <!-- Left 65% (8 cols): Floating Spotlight Canvas -->
+        <div class="relative flex min-h-[460px] flex-col justify-between border-b border-white/[0.08] p-6 sm:p-10 lg:col-span-8 lg:min-h-[680px] lg:border-b-0 lg:border-r">
+          <div id="splitSpotlight" class="studio-spotlight pointer-events-none absolute inset-0 opacity-85"></div>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Archive Split View</span>
+            <span id="splitMaterialTag" class="rounded-full border border-white/15 bg-black/50 px-3 py-1 text-[11px] text-zinc-200">
+              Full-Grain Oxblood Calfskin
+            </span>
+          </div>
+
+          <div class="relative z-10 my-8 flex items-center justify-center">
+            <div class="float-idle w-full max-w-[400px]">
+              <div class="overflow-hidden rounded-2xl border border-white/15 bg-obsidian shadow-[0_30px_90px_rgba(0,0,0,0.9)] aspect-[4/5]">
+                <img
+                  id="splitPreviewImg"
+                  src=""
+                  crossorigin="anonymous"
+                  alt="Split catalog preview"
+                  class="garment-cutout h-full w-full object-cover transition-all duration-300"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 id="splitTitle" class="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                Flight Bomber
+              </h2>
+              <p id="splitSubtitle" class="mt-1 max-w-xl text-sm text-zinc-400">
+                Hand-burnished aniline leather with zero-gravity cropped drape and brushed gunmetal hardware.
+              </p>
+            </div>
+            <button
+              id="splitInspectBtn"
+              class="rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-obsidian transition hover:bg-zinc-200"
+            >
+              Open Specs
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 35% (4 cols): Dark Editorial Product List -->
+        <div class="flex flex-col justify-between bg-panel p-6 sm:p-8 lg:col-span-4">
+          <div>
+            <div class="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
+              <span class="text-xs font-medium uppercase tracking-[0.22em] text-zinc-300">All Pieces</span>
+              <span id="catalogCountLabel" class="text-xs text-zinc-500">05 Items</span>
+            </div>
+
+            <div id="catalogList" class="divide-y divide-white/[0.07]">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Macro Textile Callout ("Graphite Shell") -->
+          <div
+            id="graphiteMacroCard"
+            class="mt-8 cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-obsidian transition hover:border-white/30"
+          >
+            <div class="relative h-32 w-full overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&w=1000&q=80"
+                crossorigin="anonymous"
+                alt="Graphite Shell macro weave"
+                class="h-full w-full object-cover opacity-80 transition duration-500 hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+              <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.24em] text-zinc-400">04 / Field Parka</p>
+                  <p class="font-display text-lg font-semibold text-white">Graphite Shell</p>
+                </div>
+                <span class="rounded-full border border-white/20 bg-black/60 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-zinc-200">
+                  Macro +
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Field Parka / Inline Product Inspector -->
+    <section id="inspector-section" class="border-t border-white/[0.08] bg-obsidian py-16 sm:py-24">
+      <div class="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <div class="relative overflow-hidden rounded-3xl border border-white/12 bg-studio aspect-[4/5] shadow-[0_30px_100px_rgba(0,0,0,0.9)]">
+            <img
+              id="inspectorImg"
+              src=""
+              crossorigin="anonymous"
+              alt="Inspected garment"
+              class="h-full w-full object-cover transition-all duration-300"
+            />
+            <div class="studio-spotlight pointer-events-none absolute inset-0 opacity-60"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <p id="inspectorCode" class="text-xs uppercase tracking-[0.26em] text-zinc-400">SPECIFICATION // 01</p>
+          <h2 id="inspectorTitle" class="mt-2 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+            Flight Bomber
+          </h2>
+          <p id="inspectorPrice" class="mt-2 font-display text-2xl text-zinc-200">$1,480</p>
+          <p id="inspectorDesc" class="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            Engineered with zero-gravity shoulder articulation, windproof membrane lining, and hand-finished seam tape.
+          </p>
+
+          <!-- Specs Grid -->
+          <div class="mt-7 grid grid-cols-3 gap-3">
+            <div class="rounded-2xl border border-white/10 bg-panel p-4">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-500">Waterproof</p>
+              <p id="specWater" class="mt-1 font-display text-lg font-semibold text-white">20,000mm</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-panel p-4">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-500">Thermal</p>
+              <p id="specThermal" class="mt-1 font-display text-lg font-semibold text-white">-15°C</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-panel p-4">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-500">Weight</p>
+              <p id="specWeight" class="mt-1 font-display text-lg font-semibold text-white">840g</p>
+            </div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="mt-7">
+            <div class="mb-2.5 flex items-center justify-between text-xs">
+              <span class="uppercase tracking-[0.2em] text-zinc-400">Select Size</span>
+              <span class="text-zinc-500">Relaxed Studio Fit</span>
+            </div>
+            <div id="sizeSelector" class="grid grid-cols-6 gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Finish Swatches -->
+          <div class="mt-6">
+            <span class="mb-2.5 block text-xs uppercase tracking-[0.2em] text-zinc-400">Finish</span>
+            <div id="inspectorSwatches" class="flex flex-wrap gap-2.5"></div>
+          </div>
+
+          <!-- Add to Bag CTA -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <button
+              id="inspectorAddToBagBtn"
+              class="flex-1 min-w-[210px] rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-obsidian transition hover:bg-zinc-200"
+            >
+              Add to Bag
+            </button>
+            <button
+              id="openCartFromInspectorBtn"
+              class="glass-pill rounded-full px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-white transition hover:border-white/40"
+            >
+              View Bag
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Editorial Lookbook Swipe Deck ("After Hours") -->
+    <section id="lookbook-deck" class="border-t border-white/[0.08] bg-studio py-16 sm:py-24">
+      <div class="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.28em] text-zinc-400">After Hours — Lookbook</p>
+            <h2 class="mt-1 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              Nocturnal Editorial Deck
+            </h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="lookCounter" class="font-display text-sm tracking-[0.2em] text-zinc-300">01 / 03</span>
+            <button
+              id="prevLookBtn"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-panel text-white transition hover:border-white/40"
+              aria-label="Previous look"
+            >
+              ←
+            </button>
+            <button
+              id="nextLookBtn"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-panel text-white transition hover:border-white/40"
+              aria-label="Next look"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="lookbookSwipeCard"
+          class="relative cursor-grab overflow-hidden rounded-3xl border border-white/12 bg-obsidian active:cursor-grabbing aspect-[16/10] sm:aspect-[21/10]"
+        >
+          <img
+            id="lookImg"
+            src=""
+            crossorigin="anonymous"
+            alt="Editorial look"
+            class="h-full w-full object-cover object-center transition-all duration-300"
+          />
+          <div id="lookTint" class="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/35 to-transparent"></div>
+
+          <div class="relative z-10 flex h-full flex-col justify-between p-6 sm:p-12">
+            <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-zinc-300">
+              <span>After Hours</span>
+              <span>—</span>
+              <span id="lookTag">LOOK 01</span>
+            </div>
+
+            <div class="max-w-xl">
+              <h3 id="lookTitle" class="font-serif text-5xl font-medium italic leading-[0.95] text-white sm:text-7xl md:text-8xl">
+                First Light
+              </h3>
+              <p id="lookCaption" class="mt-4 text-sm text-zinc-300 sm:text-base">
+                Dawn industrial haze over brushed field canvas and oxblood aniline.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer-contact" class="border-t border-white/[0.08] bg-obsidian py-12">
+    <div class="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-8">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-display text-lg font-bold tracking-tight text-white">KRONVIK</span>
+        <span class="text-xs uppercase tracking-[0.22em] text-zinc-500">Zero Gravity Outerwear • Milan / Tokyo / New York</span>
+        <span class="hidden text-zinc-700 sm:inline">•</span>
+        <span class="text-xs tracking-[0.14em] text-zinc-400">Developed by :- Tanmay Dheple</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
+        <span>Developer: Tanmay Dheple</span>
+        <span>© 2026 KRONVIK Studio</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/12 bg-panel p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <h3 class="font-display text-lg font-semibold uppercase tracking-[0.16em] text-white">Your Bag</h3>
+        <button id="closeCartBtn" class="rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-300 hover:text-white">
+          Close
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="my-4 flex-1 space-y-3 overflow-y-auto pr-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="border-t border-white/10 pt-4">
+        <div class="mb-4 flex items-center justify-between text-sm">
+          <span class="uppercase tracking-[0.18em] text-zinc-400">Subtotal</span>
+          <span id="cartSubtotal" class="font-display text-xl font-semibold text-white">$0</span>
+        </div>
+        <button
+          id="checkoutDemoBtn"
+          class="w-full rounded-full bg-white py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-obsidian transition hover:bg-zinc-200"
+        >
+          Proceed to Checkout
+        </button>
+        <p id="checkoutStatus" class="mt-2.5 text-center text-xs text-emerald-400 hidden">
+          Order reserved in studio demo queue.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Macro Textile Modal -->
+  <div id="macroModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="macroBackdrop" class="absolute inset-0 bg-black/85 backdrop-blur-md"></div>
+    <div class="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-panel shadow-2xl">
+      <img
+        src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&w=1400&q=85"
+        crossorigin="anonymous"
+        alt="Graphite Shell Macro Weave"
+        class="h-72 w-full object-cover"
+      />
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Textile Microscopy // 40x</p>
+            <h3 class="mt-1 font-display text-2xl font-semibold text-white">Graphite Shell Ripstop</h3>
+          </div>
+          <button id="closeMacroBtn" class="rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-zinc-200 hover:bg-white/10">
+            Close
+          </button>
+        </div>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+          High-density carbon-coated ripstop matrix engineered for abrasion resistance, micro-ventilation, and acoustic quietness in sub-zero gusts.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Product Catalog Data (external URLs with automatic studio-silhouette fallback)
+     */
+    const PRODUCTS = [
+      {
+        id: 'flight-bomber',
+        code: '01',
+        title: 'Flight Bomber',
+        category: 'Leather',
+        tag: '01 / LEATHER',
+        material: 'Oxblood Aniline Calfskin',
+        price: 1480,
+        specPill: 'Thermal 4/5',
+        waterproof: '12,000mm',
+        thermal: '-10°C',
+        weight: '920g',
+        spotlight: 'rgba(156, 67, 39, 0.38)',
+        description: 'Hand-burnished oxblood leather bomber with zero-gravity shoulder articulation, ribbed merino cuffs, and gunmetal two-way zip.',
+        image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1200&q=85',
+        swatches: [
+          { name: 'Oxblood', hex: '#6e1f19', tint: 'rgba(156, 67, 39, 0.38)' },
+          { name: 'Obsidian', hex: '#18181b', tint: 'rgba(148, 163, 184, 0.22)' },
+          { name: 'Espresso', hex: '#3b2319', tint: 'rgba(180, 110, 70, 0.28)' },
+        ],
+      },
+      {
+        id: 'moto-jacket',
+        code: '02',
+        title: 'Moto Jacket',
+        category: 'Leather',
+        tag: '02 / LEATHER',
+        material: 'Heavyweight Matte Lambskin',
+        price: 1620,
+        specPill: 'Armor Cut',
+        waterproof: '14,000mm',
+        thermal: '-12°C',
+        weight: '1,040g',
+        spotlight: 'rgba(180, 83, 9, 0.30)',
+        description: 'Asymmetric studio moto silhouette with gusseted elbows, quilted satin lining, and milled alloy hardware.',
+        image: 'https://images.unsplash.com/photo-1521223890158-f9f7c3d5d504?auto=format&fit=crop&w=1200&q=85',
+        swatches: [
+          { name: 'Pitch Black', hex: '#111113', tint: 'rgba(180, 83, 9, 0.30)' },
+          { name: 'Rust', hex: '#8c3b19', tint: 'rgba(194, 65, 12, 0.34)' },
+        ],
+      },
+      {
+        id: 'storm-shell',
+        code: '03',
+        title: 'Storm Shell',
+        category: 'Shells',
+        tag: '03 / SHELLS',
+        material: '3L Graphene Membrane',
+        price: 980,
+        specPill: '28K Hydro',
+        waterproof: '28,000mm',
+        thermal: '-18°C',
+        weight: '510g',
+        spotlight: 'rgba(56, 189, 248, 0.22)',
+        description: 'Ultralight three-layer alpine shell featuring ultrasonically welded seams, storm visor hood, and zero-bulk packability.',
+        image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1200&q=85',
+        swatches: [
+          { name: 'Slate', hex: '#334155', tint: 'rgba(56, 189, 248, 0.22)' },
+          { name: 'Carbon', hex: '#18181b', tint: 'rgba(161, 161, 170, 0.22)' },
+        ],
+      },
+      {
+        id: 'cloud-puffer',
+        code: '04',
+        title: 'Cloud Puffer',
+        category: 'Technical',
+        tag: '04 / TECHNICAL',
+        material: '850-Fill Hydrophobic Down',
+        price: 1290,
+        specPill: 'Zero-G Loft',
+        waterproof: '18,000mm',
+        thermal: '-25°C',
+        weight: '680g',
+        spotlight: 'rgba(212, 212, 216, 0.24)',
+        description: 'Sculpted baffle chambers deliver weightless thermal retention with a matte micro-ripstop exterior.',
+        image: 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=1200&q=85',
+        swatches: [
+          { name: 'Chalk', hex: '#d4d4d8', tint: 'rgba(212, 212, 216, 0.24)' },
+          { name: 'Onyx', hex: '#141416', tint: 'rgba(113, 113, 122, 0.24)' },
+        ],
+      },
+      {
+        id: 'field-parka',
+        code: '05',
+        title: 'Field Parka',
+        category: 'Technical',
+        tag: '05 / TECHNICAL',
+        material: 'Graphite Ripstop & PrimaLoft',
+        price: 1350,
+        specPill: 'Archive Spec',
+        waterproof: '22,000mm',
+        thermal: '-20°C',
+        weight: '890g',
+        spotlight: 'rgba(161, 161, 170, 0.25)',
+        description: 'Architectural four-pocket field parka with articulated storm flap, detachable thermal liner, and magnetic closures.',
+        image: 'https://images.unsplash.com/photo-1520975954732-35dd22299614?auto=format&fit=crop&w=1200&q=85',
+        swatches: [
+          { name: 'Graphite', hex: '#3f3f46', tint: 'rgba(161, 161, 170, 0.25)' },
+          { name: 'Moss', hex: '#365314', tint: 'rgba(132, 204, 22, 0.18)' },
+        ],
+      },
+    ];
+
+    const LOOKBOOK = [
+      {
+        tag: 'LOOK 01',
+        title: 'First Light',
+        caption: 'Dawn industrial haze over brushed field canvas and oxblood aniline.',
+        image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1600&q=85',
+        tint: 'from-obsidian/90 via-amber-950/30 to-transparent',
+      },
+      {
+        tag: 'LOOK 02',
+        title: 'Night Drive',
+        caption: 'Wet asphalt reflections framing high-contrast lambskin armor.',
+        image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=85',
+        tint: 'from-obsidian/95 via-zinc-900/40 to-transparent',
+      },
+      {
+        tag: 'LOOK 03',
+        title: 'Red Shift',
+        caption: 'Crimson horizon lighting across weightless technical outerwear.',
+        image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1600&q=85',
+        tint: 'from-obsidian/95 via-red-950/45 to-transparent',
+      },
+    ];
+
+    const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+    // Application State
+    let activeIndex = 0;
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let selectedSize = 'L';
+    let selectedSwatchIndex = 0;
+    let lookIndex = 0;
+    let cart = [];
+
+    // Generate data-free SVG fallback data URI if external image fails
+    function makeFallbackImage(title, accent = '#9c4327') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="${accent}" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#050506" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="900" height="1125" fill="#050506"/>
+        <rect width="900" height="1125" fill="url(#g)"/>
+        <path d="M270 330 L380 250 L520 250 L630 330 L720 620 L600 660 L570 470 L570 860 L330 860 L330 470 L300 660 L180 620 Z" fill="#141418" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+        <text x="450" y="980" text-anchor="middle" fill="#e4e4e7" font-family="Inter, sans-serif" font-size="28" letter-spacing="8">${title.toUpperCase()}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Preload all external images immediately for instant zero-lag swaps
+    function preloadMedia() {
+      PRODUCTS.forEach((p) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.src = p.image;
+      });
+      LOOKBOOK.forEach((l) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.src = l.image;
+      });
+    }
+
+    function attachImageFallback(imgEl, title, accent) {
+      imgEl.onerror = () => {
+        if (!imgEl.dataset.fallbackApplied) {
+          imgEl.dataset.fallbackApplied = '1';
+          imgEl.src = makeFallbackImage(title, accent);
+        }
+      };
+    }
+
+    function filteredProducts() {
+      return PRODUCTS.filter((p) => {
+        const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.material.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+    }
+
+    function getCurrentProduct() {
+      const list = filteredProducts();
+      if (!list.length) return PRODUCTS[0];
+      if (activeIndex >= list.length) activeIndex = 0;
+      return list[activeIndex];
+    }
+
+    /**
+     * Immediate Zero-Gravity Product Swap
+     */
+    function setActiveProduct(nextIdx, direction = 'right') {
+      const list = filteredProducts();
+      if (!list.length) return;
+      activeIndex = ((nextIdx % list.length) + list.length) % list.length;
+      selectedSwatchIndex = 0;
+
+      const product = list[activeIndex];
+      const prevProduct = list[(activeIndex - 1 + list.length) % list.length];
+      const nextProduct = list[(activeIndex + 1) % list.length];
+
+      // Update spotlight color immediately
+      const activeTint = product.swatches[0]?.tint || product.spotlight;
+      document.documentElement.style.setProperty('--spot-color', activeTint);
+
+      // Active stage image + immediate snap animation
+      const activeImg = document.getElementById('activeGarmentImg');
+      const wrapper = document.getElementById('activeGarmentWrapper');
+      wrapper.classList.remove('snap-right', 'snap-left');
+      void wrapper.offsetWidth; // trigger reflow
+      wrapper.classList.add(direction === 'left' ? 'snap-left' : 'snap-right');
+
+      activeImg.dataset.fallbackApplied = '';
+      activeImg.src = product.image;
+      activeImg.alt = product.title;
+      attachImageFallback(activeImg, product.title);
+
+      // Flanking silhouettes
+      const leftImg = document.getElementById('leftSilhouetteImg');
+      const rightImg = document.getElementById('rightSilhouetteImg');
+      leftImg.src = prevProduct.image;
+      rightImg.src = nextProduct.image;
+      attachImageFallback(leftImg, prevProduct.title);
+      attachImageFallback(rightImg, nextProduct.title);
+
+      // Stage metadata
+      document.getElementById('stageCounter').textContent =
+        `${String(activeIndex + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+      document.getElementById('stageSpecPill').textContent = product.specPill;
+      document.getElementById('stageCategoryTag').textContent = product.tag;
+      document.getElementById('stagePrice').textContent = `$${product.price.toLocaleString()}`;
+      document.getElementById('stageTitle').textContent = product.title;
+
+      // Swatches on stage
+      const stageSwatches = document.getElementById('stageSwatches');
+      stageSwatches.innerHTML = '';
+      product.swatches.forEach((sw, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `h-4 w-4 rounded-full border transition ${
+          idx === selectedSwatchIndex ? 'scale-125 border-white ring-2 ring-white/30' : 'border-white/30 opacity-75'
+        }`;
+        btn.style.backgroundColor = sw.hex;
+        btn.title = sw.name;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedSwatchIndex = idx;
+          document.documentElement.style.setProperty('--spot-color', sw.tint);
+          renderSwatches();
+        });
+        stageSwatches.appendChild(btn);
+      });
+
+      // Dots
+      const dotsEl = document.getElementById('stageDots');
+      dotsEl.innerHTML = '';
+      list.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.className = `h-1.5 rounded-full transition-all ${
+          idx === activeIndex ? 'w-6 bg-white' : 'w-1.5 bg-white/30 hover:bg-white/60'
+        }`;
+        dot.addEventListener('click', () => setActiveProduct(idx, idx > activeIndex ? 'right' : 'left'));
+        dotsEl.appendChild(dot);
+      });
+
+      // Sync Split View & Inspector
+      syncSplitView(product);
+      syncInspector(product);
+      renderCatalogList();
+    }
+
+    function syncSplitView(product) {
+      const splitImg = document.getElementById('splitPreviewImg');
+      splitImg.dataset.fallbackApplied = '';
+      splitImg.src = product.image;
+      attachImageFallback(splitImg, product.title);
+      document.getElementById('splitMaterialTag').textContent = product.material;
+      document.getElementById('splitTitle').textContent = product.title;
+      document.getElementById('splitSubtitle').textContent = product.description;
+    }
+
+    function syncInspector(product) {
+      const inspImg = document.getElementById('inspectorImg');
+      inspImg.dataset.fallbackApplied = '';
+      inspImg.src = product.image;
+      attachImageFallback(inspImg, product.title);
+
+      document.getElementById('inspectorCode').textContent = `SPECIFICATION // ${product.code}`;
+      document.getElementById('inspectorTitle').textContent = product.title;
+      document.getElementById('inspectorPrice').textContent = `$${product.price.toLocaleString()}`;
+      document.getElementById('inspectorDesc').textContent = product.description;
+      document.getElementById('specWater').textContent = product.waterproof;
+      document.getElementById('specThermal').textContent = product.thermal;
+      document.getElementById('specWeight').textContent = product.weight;
+
+      renderSizes();
+      renderSwatches();
+    }
+
+    function renderSizes() {
+      const container = document.getElementById('sizeSelector');
+      container.innerHTML = '';
+      SIZES.forEach((sz) => {
+        const btn = document.createElement('button');
+        const active = sz === selectedSize;
+        btn.className = `rounded-xl border py-2.5 text-xs font-medium transition ${
+          active
+            ? 'border-white bg-white text-obsidian'
+            : 'border-white/12 bg-panel text-zinc-300 hover:border-white/35'
+        }`;
+        btn.textContent = sz;
+        btn.addEventListener('click', () => {
+          selectedSize = sz;
+          renderSizes();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderSwatches() {
+      const product = getCurrentProduct();
+      const container = document.getElementById('inspectorSwatches');
+      container.innerHTML = '';
+      product.swatches.forEach((sw, idx) => {
+        const active = idx === selectedSwatchIndex;
+        const btn = document.createElement('button');
+        btn.className = `flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs transition ${
+          active ? 'border-white bg-white/10 text-white' : 'border-white/12 text-zinc-400 hover:border-white/35'
+        }`;
+        btn.innerHTML = `<span class="h-3 w-3 rounded-full" style="background:${sw.hex}"></span><span>${sw.name}</span>`;
+        btn.addEventListener('click', () => {
+          selectedSwatchIndex = idx;
+          document.documentElement.style.setProperty('--spot-color', sw.tint);
+          renderSwatches();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCatalogList() {
+      const list = filteredProducts();
+      const container = document.getElementById('catalogList');
+      document.getElementById('catalogCountLabel').textContent = `${String(list.length).padStart(2, '0')} Items`;
+      container.innerHTML = '';
+
+      list.forEach((p, idx) => {
+        const isCurrent = idx === activeIndex;
+        const row = document.createElement('button');
+        row.className = `group flex w-full items-center justify-between gap-3 py-3.5 text-left transition ${
+          isCurrent ? 'text-white' : 'text-zinc-400 hover:text-white'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <img src="${p.image}" crossorigin="anonymous" alt="${p.title}" class="h-14 w-12 rounded-lg object-cover border border-white/10" />
+            <div>
+              <p class="font-display text-sm font-semibold ${isCurrent ? 'text-white' : 'text-zinc-200'}">${p.title}</p>
+              <p class="text-[11px] text-zinc-500">${p.material}</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-xs font-medium text-zinc-200">$${p.price.toLocaleString()}</p>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-zinc-500 group-hover:text-white">${isCurrent ? 'Active' : 'Select →'}</span>
+          </div>
+        `;
+        row.addEventListener('mouseenter', () => setActiveProduct(idx, 'right'));
+        row.addEventListener('click', () => setActiveProduct(idx, 'right'));
+        container.appendChild(row);
+      });
+    }
+
+    /**
+     * Lookbook Deck Controls
+     */
+    function renderLookbook(dir = 'right') {
+      const item = LOOKBOOK[lookIndex];
+      const img = document.getElementById('lookImg');
+      img.style.opacity = '0.35';
+      img.style.transform = dir === 'right' ? 'scale(1.04) translateX(18px)' : 'scale(1.04) translateX(-18px)';
+
+      requestAnimationFrame(() => {
+        img.src = item.image;
+        attachImageFallback(img, item.title, '#7c2d12');
+        document.getElementById('lookCounter').textContent =
+          `${String(lookIndex + 1).padStart(2, '0')} / ${String(LOOKBOOK.length).padStart(2, '0')}`;
+        document.getElementById('lookTag').textContent = item.tag;
+        document.getElementById('lookTitle').textContent = item.title;
+        document.getElementById('lookCaption').textContent = item.caption;
+        document.getElementById('lookTint').className =
+          `pointer-events-none absolute inset-0 bg-gradient-to-r ${item.tint}`;
+
+        setTimeout(() => {
+          img.style.opacity = '1';
+          img.style.transform = 'scale(1) translateX(0)';
+        }, 55);
+      });
+    }
+
+    /**
+     * Cart Drawer Logic
+     */
+    function addToBag(product) {
+      const swatch = product.swatches[selectedSwatchIndex] || product.swatches[0];
+      const existing = cart.find(
+        (item) => item.id === product.id && item.size === selectedSize && item.color === swatch.name
+      );
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: product.image,
+          size: selectedSize,
+          color: swatch.name,
+          qty: 1,
+        });
+      }
+      renderCart();
+      openCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById('cartCountBadge');
+      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+      badge.textContent = String(totalQty);
+
+      const container = document.getElementById('cartItemsContainer');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      subtotalEl.textContent = `$${subtotal.toLocaleString()}`;
+
+      if (!cart.length) {
+        container.innerHTML = `<p class="py-12 text-center text-sm text-zinc-500">Your studio bag is empty.</p>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      cart.forEach((item, idx) => {
+        const el = document.createElement('div');
+        el.className = 'flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-obsidian p-3';
+        el.innerHTML = `
+          <div class="flex items-center gap-3">
+            <img src="${item.image}" crossorigin="anonymous" alt="${item.title}" class="h-16 w-14 rounded-xl object-cover" />
+            <div>
+              <p class="font-display text-sm font-semibold text-white">${item.title}</p>
+              <p class="text-[11px] text-zinc-400">${item.color} • Size ${item.size}</p>
+              <p class="mt-1 text-xs text-zinc-200">$${(item.price * item.qty).toLocaleString()}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button data-idx="${idx}" class="qty-dec h-7 w-7 rounded-full border border-white/15 text-xs text-white hover:bg-white/10">-</button>
+            <span class="w-5 text-center text-xs">${item.qty}</span>
+            <button data-idx="${idx}" class="qty-inc h-7 w-7 rounded-full border border-white/15 text-xs text-white hover:bg-white/10">+</button>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+
+      container.querySelectorAll('.qty-dec').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.idx);
+          if (cart[i].qty > 1) cart[i].qty -= 1;
+          else cart.splice(i, 1);
+          renderCart();
+        });
+      });
+
+      container.querySelectorAll('.qty-inc').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.idx);
+          cart[i].qty += 1;
+          renderCart();
+        });
+      });
+    }
+
+    function openCart() {
+      document.getElementById('checkoutStatus').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+    }
+
+    /**
+     * Swipe / Drag Physics for Zero-Gravity Stage
+     */
+    function bindSwipeStage() {
+      const area = document.getElementById('swipeArea');
+      const wrapper = document.getElementById('activeGarmentWrapper');
+      const cursor = document.getElementById('dragCursor');
+      const cursorText = document.getElementById('dragCursorText');
+
+      let dragging = false;
+      let startX = 0;
+      let deltaX = 0;
+
+      function startDrag(x) {
+        dragging = true;
+        startX = x;
+        deltaX = 0;
+        cursorText.textContent = 'Swipe';
+      }
+
+      function moveDrag(x) {
+        if (!dragging) return;
+        deltaX = x - startX;
+        const rotate = Math.max(-14, Math.min(14, deltaX * 0.06));
+        wrapper.style.transform = `translate3d(${deltaX}px, ${Math.abs(deltaX) * -0.04}px, 0) rotate(${rotate}deg)`;
+      }
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        wrapper.style.transform = '';
+        cursorText.textContent = 'Drag';
+
+        if (deltaX < -65) {
+          setActiveProduct(activeIndex + 1, 'right');
+        } else if (deltaX > 65) {
+          setActiveProduct(activeIndex - 1, 'left');
+        }
+      }
+
+      area.addEventListener('mousedown', (e) => startDrag(e.clientX));
+      window.addEventListener('mousemove', (e) => {
+        const rect = area.getBoundingClientRect();
+        const inside = e.clientY >= rect.top && e.clientY <= rect.bottom && e.clientX >= rect.left && e.clientX <= rect.right;
+        cursor.style.left = `${e.clientX}px`;
+        cursor.style.top = `${e.clientY}px`;
+        cursor.style.opacity = inside ? '1' : '0';
+        moveDrag(e.clientX);
+      });
+      window.addEventListener('mouseup', endDrag);
+
+      area.addEventListener('touchstart', (e) => startDrag(e.touches[0].clientX), { passive: true });
+      area.addEventListener('touchmove', (e) => moveDrag(e.touches[0].clientX), { passive: true });
+      area.addEventListener('touchend', endDrag);
+
+      // Trackpad horizontal swipe support
+      let wheelLock = false;
+      area.addEventListener(
+        'wheel',
+        (e) => {
+          if (Math.abs(e.deltaX) > 26 && !wheelLock) {
+            wheelLock = true;
+            if (e.deltaX > 0) setActiveProduct(activeIndex + 1, 'right');
+            else setActiveProduct(activeIndex - 1, 'left');
+            setTimeout(() => {
+              wheelLock = false;
+            }, 240);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    function bindLookbookSwipe() {
+      const card = document.getElementById('lookbookSwipeCard');
+      let startX = 0;
+      let active = false;
+
+      card.addEventListener('mousedown', (e) => {
+        active = true;
+        startX = e.clientX;
+      });
+      window.addEventListener('mouseup', (e) => {
+        if (!active) return;
+        active = false;
+        const diff = e.clientX - startX;
+        if (diff < -55) {
+          lookIndex = (lookIndex + 1) % LOOKBOOK.length;
+          renderLookbook('right');
+        } else if (diff > 55) {
+          lookIndex = (lookIndex - 1 + LOOKBOOK.length) % LOOKBOOK.length;
+          renderLookbook('left');
+        }
+      });
+
+      card.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+      card.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (diff < -50) {
+          lookIndex = (lookIndex + 1) % LOOKBOOK.length;
+          renderLookbook('right');
+        } else if (diff > 50) {
+          lookIndex = (lookIndex - 1 + LOOKBOOK.length) % LOOKBOOK.length;
+          renderLookbook('left');
+        }
+      });
+    }
+
+    // Initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      preloadMedia();
+      setActiveProduct(0, 'right');
+      renderLookbook('right');
+      renderCart();
+      bindSwipeStage();
+      bindLookbookSwipe();
+
+      // Intro dismissal
+      const intro = document.getElementById('introOverlay');
+      const dismissIntro = () => {
+        intro.style.opacity = '0';
+        setTimeout(() => intro.classList.add('hidden'), 650);
+      };
+      document.getElementById('enterShowroomBtn').addEventListener('click', dismissIntro);
+      setTimeout(dismissIntro, 2400);
+
+      // Header & Stage controls
+      document.getElementById('logoBtn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('prevStageBtn').addEventListener('click', () => setActiveProduct(activeIndex - 1, 'left'));
+      document.getElementById('nextStageBtn').addEventListener('click', () => setActiveProduct(activeIndex + 1, 'right'));
+      document.getElementById('leftSilhouette').addEventListener('click', () => setActiveProduct(activeIndex - 1, 'left'));
+      document.getElementById('rightSilhouette').addEventListener('click', () => setActiveProduct(activeIndex + 1, 'right'));
+
+      document.getElementById('stageInspectBtn').addEventListener('click', () => {
+        document.getElementById('inspector-section').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('splitInspectBtn').addEventListener('click', () => {
+        document.getElementById('inspector-section').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('splitModeToggleBtn').addEventListener('click', () => {
+        document.getElementById('catalog-split').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (document.activeElement === document.getElementById('productSearchInput')) return;
+        if (e.key === 'ArrowRight') setActiveProduct(activeIndex + 1, 'right');
+        if (e.key === 'ArrowLeft') setActiveProduct(activeIndex - 1, 'left');
+      });
+
+      // Search & Category filtering
+      document.getElementById('searchToggleBtn').addEventListener('click', () => {
+        document.getElementById('searchDrawer').classList.toggle('hidden');
+      });
+
+      document.getElementById('productSearchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        setActiveProduct(0, 'right');
+      });
+
+      const applyCategory = (cat) => {
+        activeCategory = cat;
+        document.querySelectorAll('.chip-btn').forEach((btn) => {
+          const active = btn.dataset.chip === cat;
+          btn.className = active
+            ? 'chip-btn rounded-full bg-white px-3 py-1 text-[11px] font-medium text-obsidian'
+            : 'chip-btn rounded-full border border-white/15 px-3 py-1 text-[11px] text-zinc-300 hover:border-white/40';
+        });
+        setActiveProduct(0, 'right');
+      };
+
+      document.querySelectorAll('.chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyCategory(btn.dataset.chip));
+      });
+      document.querySelectorAll('.nav-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyCategory(btn.dataset.filter);
+          document.getElementById('gravity-stage').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Inspector Add to Bag
+      document.getElementById('inspectorAddToBagBtn').addEventListener('click', () => {
+        addToBag(getCurrentProduct());
+      });
+
+      // Lookbook buttons
+      document.getElementById('prevLookBtn').addEventListener('click', () => {
+        lookIndex = (lookIndex - 1 + LOOKBOOK.length) % LOOKBOOK.length;
+        renderLookbook('left');
+      });
+      document.getElementById('nextLookBtn').addEventListener('click', () => {
+        lookIndex = (lookIndex + 1) % LOOKBOOK.length;
+        renderLookbook('right');
+      });
+
+      // Cart drawer
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('openCartFromInspectorBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+      document.getElementById('checkoutDemoBtn').addEventListener('click', () => {
+        if (!cart.length) return;
+        document.getElementById('checkoutStatus').classList.remove('hidden');
+      });
+
+      // Macro modal
+      const macroModal = document.getElementById('macroModal');
+      document.getElementById('graphiteMacroCard').addEventListener('click', () => {
+        macroModal.classList.remove('hidden');
+        macroModal.classList.add('flex');
+      });
+      const closeMacro = () => {
+        macroModal.classList.add('hidden');
+        macroModal.classList.remove('flex');
+      };
+      document.getElementById('closeMacroBtn').addEventListener('click', closeMacro);
+      document.getElementById('macroBackdrop').addEventListener('click', closeMacro);
+    });
+  </script>
+</body>
+</html>
